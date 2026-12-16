@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projeto 2 · Loja completa | Induslab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =========================================================
+     1. HEADER (Projeto 2: busca larga + barra de categorias)
+     ========================================================= -->
+<header class="h2-header" id="h2Header">
+
+  <!-- Topbar -->
+  <div class="h2-topbar">
+    <div class="h2-container h2-topbar__in">
+      <p>Cotação rápida por WhatsApp</p>
+      <p>Envio para todo o Brasil</p>
+      <p>Atendimento técnico especializado</p>
+      <a href="tel:08004440009">0800 444 0009</a>
+    </div>
+  </div>
+
+  <!-- Linha principal -->
+  <div class="h2-main">
+    <div class="h2-container h2-main__in">
+      <button class="h2-burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="h2Nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="h2-logo" href="/"><img src="IMAGENS/LOGO-INDUSLAB.png" alt="Induslab" width="150" height="44"></a>
+
+      <form class="h2-search" action="/catalogsearch/result/" method="get" role="search">
+        <select class="h2-search__cat" name="cat" aria-label="Categoria">
+          <option value="">Todas</option>
+          <option>Equipamentos</option>
+          <option>Micropipetas</option>
+          <option>Plásticos</option>
+          <option>Reagentes</option>
+          <option>Biologia molecular</option>
+        </select>
+        <input class="h2-search__input" type="search" name="q" placeholder="Busque por produto, marca ou código" aria-label="Buscar" autocomplete="off">
+        <button class="h2-search__btn" type="submit" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </button>
+      </form>
+
+      <nav class="h2-actions" aria-label="Conta e cotação">
+        <a class="h2-act" href="/customer/account/login/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+          <span><small>Olá, faça seu</small><b>Login</b></span>
+        </a>
+        <a class="h2-act h2-act--wa" href="https://wa.me/5543999999999" target="_blank" rel="noopener">
+          <img src="IMAGENS/ICONE-WHATSAPP.svg" alt="" width="22" height="22">
+          <span><small>Fale conosco</small><b>WhatsApp</b></span>
+        </a>
+        <a class="h2-act h2-act--quote" href="/quotation/quote/">
+          <span class="h2-act__ico">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h3"/></svg>
+            <span class="h2-badge" data-quote-count>3</span>
+          </span>
+          <span><small>Minha</small><b>Cotação</b></span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Barra de categorias -->
+  <nav class="h2-nav" id="h2Nav" aria-label="Categorias">
+    <div class="h2-container h2-nav__in">
+
+      <div class="h2-all">
+        <button class="h2-all__btn" type="button" aria-expanded="false" aria-controls="h2Mega">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          Todas as categorias
+        </button>
+        <div class="h2-mega" id="h2Mega" hidden>
+          <div class="h2-mega__col">
+            <p class="h2-mega__title">Equipamentos</p>
+            <a href="#">Microscópios</a><a href="#">Centrífugas</a><a href="#">Leitores de microplacas</a><a href="#">Termocicladores</a><a href="#">Agitadores</a>
+          </div>
+          <div class="h2-mega__col">
+            <p class="h2-mega__title">Manipulação de líquidos</p>
+            <a href="#">Micropipetas monocanal</a><a href="#">Micropipetas multicanal</a><a href="#">Ponteiras</a><a href="#">Pipetadores</a>
+          </div>
+          <div class="h2-mega__col">
+            <p class="h2-mega__title">Biologia molecular</p>
+            <a href="#">Extração de DNA/RNA</a><a href="#">PCR e qPCR</a><a href="#">Painéis NGS</a><a href="#">Enzimas</a>
+          </div>
+          <div class="h2-mega__col">
+            <p class="h2-mega__title">Consumíveis</p>
+            <a href="#">Plásticos</a><a href="#">Vidrarias</a><a href="#">Meios de cultura</a><a href="#">Reagentes</a>
+          </div>
+          <a class="h2-mega__promo" href="#">
+            <small>Destaque</small>
+            <b>Micropipetas Labmate Pro</b>
+            <span>Ver linha completa →</span>
+          </a>
+        </div>
+      </div>
+
+      <ul class="h2-links">
+        <li><a href="#">Micropipetas</a></li>
+        <li><a href="#">Microscópios</a></li>
+        <li><a href="#">PCR e qPCR</a></li>
+        <li><a href="#">Extração DNA/RNA</a></li>
+        <li><a href="#">Plásticos</a></li>
+        <li><a href="#">Reagentes</a></li>
+      </ul>
+
+      <div class="h2-nav__right">
+        <a href="#marcas">Marcas</a>
+        <a class="h2-nav__cta" href="/quotation/quote/">Cotação rápida</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="h2Main">
+<!-- =========================================================
+     2. BANNER PRINCIPAL (claro, produtos + marcas)
+     ========================================================= -->
+<section class="h2-hero" aria-labelledby="h2HeroTitle">
+  <div class="h2-container h2-hero__in">
+
+    <div class="h2-hero__text">
+      <p class="h2-hero__eyebrow">Distribuidora para laboratórios · desde 1992</p>
+      <h1 class="h2-hero__title" id="h2HeroTitle">Tudo para o seu laboratório, <span>das melhores marcas do mundo</span></h1>
+      <p class="h2-hero__lead">Equipamentos, plásticos e reagentes com cotação rápida e atendimento técnico de quem entende de laboratório.</p>
+
+      <div class="h2-hero__cta">
+        <a class="h2-btn h2-btn--primary" href="/quotation/quote/">Solicitar cotação</a>
+        <a class="h2-btn h2-btn--outline" href="/catalogsearch/result/?q=">Ver produtos</a>
+      </div>
+
+      <ul class="h2-hero__trust">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>30 marcas no portfólio</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Envio para todo o Brasil</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Suporte técnico</li>
+      </ul>
+    </div>
+
+    <div class="h2-hero__stage" aria-hidden="true">
+      <div class="h2-hero__disc"></div>
+      <!-- Microscópio Motic Panthera E2 -->
+      <img class="h2-hero__p h2-hero__p--1" src="IMAGENS/produtos/microscopio-panthera-e2.webp" alt="" width="887" height="1080">
+      <!-- Leitor de microplacas Revvity VICTOR Kira -->
+      <img class="h2-hero__p h2-hero__p--2" src="IMAGENS/produtos/leitor-microplacas-victor-kira.png" alt="" width="312" height="366">
+      <!-- Kit com 4 micropipetas Labmate Pro -->
+      <img class="h2-hero__p h2-hero__p--3" src="IMAGENS/produtos/kit-4-micropipetas-labmate-pro.jpg" alt="" width="600" height="600">
+      <span class="h2-hero__tag h2-hero__tag--left h2-hero__tag--1"><b>Motic</b> · Panthera E2</span>
+      <span class="h2-hero__tag h2-hero__tag--down h2-hero__tag--2"><b>HTL</b> · Labmate Pro</span>
+      <span class="h2-hero__tag h2-hero__tag--down h2-hero__tag--3"><b>Revvity</b> · VICTOR Kira</span>
+    </div>
+
+  </div>
+
+  <!-- Faixa de marcas -->
+  <div class="h2-brandbar">
+    <div class="h2-container h2-brandbar__in">
+      <div class="h2-brandbar__logos">
+        <img src="IMAGENS/marcas/logos/motic.png" alt="Motic">
+        <img src="IMAGENS/marcas/logos/revvity.png" alt="Revvity">
+        <img src="IMAGENS/marcas/logos/sartorius.png" alt="Sartorius">
+        <img src="IMAGENS/marcas/logos/corning.png" alt="Corning">
+        <img src="IMAGENS/marcas/logos/greiner-bio-one.png" alt="Greiner Bio-One">
+        <img src="IMAGENS/marcas/logos/labtech.png" alt="LabTech">
+        <img src="IMAGENS/marcas/logos/htl.png" alt="HTL">
+      </div>
+      <a class="h2-brandbar__more" href="#marcas">Ver todas →</a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     3. COMPRE POR CATEGORIA
+     ========================================================= -->
+<section class="h2-section h2-cats" aria-labelledby="h2CatsTitle">
+  <div class="h2-container">
+
+    <div class="h2-section__head">
+      <div>
+        <h2 class="h2-section__title" id="h2CatsTitle">Compre por categoria</h2>
+        <p class="h2-section__sub">Encontre rápido o que o seu laboratório precisa</p>
+      </div>
+      <a class="h2-link" href="/catalogsearch/result/?q=">Ver todas as categorias <span aria-hidden="true">→</span></a>
+    </div>
+
+    <ul class="h2-cats__grid">
+      <li>
+        <a class="h2-cat" href="/catalogsearch/result/?q=micropipeta">
+          <span class="h2-cat__img"><img src="IMAGENS/produtos/micropipeta-labmate-pro-lmp1000.jpg" alt="" loading="lazy" width="600" height="600"></span>
+          <span class="h2-cat__name">Micropipetas</span>
+          <span class="h2-cat__more">Ver produtos <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="h2-cat" href="/catalogsearch/result/?q=microscopio">
+          <span class="h2-cat__img"><img src="IMAGENS/produtos/microscopio-panthera-e2.webp" alt="" loading="lazy" width="887" height="1080"></span>
+          <span class="h2-cat__name">Microscópios</span>
+          <span class="h2-cat__more">Ver produtos <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="h2-cat" href="/catalogsearch/result/?q=centrifuga">
+          <span class="h2-cat__img"><img src="IMAGENS/produtos/centrifuga-refrigerada-labtech-1248r.webp" alt="" loading="lazy" width="428" height="428"></span>
+          <span class="h2-cat__name">Centrífugas</span>
+          <span class="h2-cat__more">Ver produtos <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="h2-cat" href="/catalogsearch/result/?q=leitor+microplacas">
+          <span class="h2-cat__img"><img src="IMAGENS/produtos/leitor-microplacas-victor-kira.png" alt="" loading="lazy" width="312" height="366"></span>
+          <span class="h2-cat__name">Leitores de microplacas</span>
+          <span class="h2-cat__more">Ver produtos <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="h2-cat" href="/catalogsearch/result/?q=pcr">
+          <span class="h2-cat__img"><img src="IMAGENS/produtos/pcr-tempo-real-insta-q96-ag.webp" alt="" loading="lazy" width="750" height="600"></span>
+          <span class="h2-cat__name">PCR e qPCR</span>
+          <span class="h2-cat__more">Ver produtos <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="h2-cat" href="/catalogsearch/result/?q=kit+micropipetas">
+          <span class="h2-cat__img"><img src="IMAGENS/produtos/kit-4-micropipetas-labmate-pro.jpg" alt="" loading="lazy" width="600" height="600"></span>
+          <span class="h2-cat__name">Kits e acessórios</span>
+          <span class="h2-cat__more">Ver produtos <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+    </ul>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     4. MAIS PROCURADOS (grade com abas)
+     ========================================================= -->
+<section class="h2-section h2-best" aria-labelledby="h2BestTitle">
+  <div class="h2-container">
+
+    <div class="h2-section__head">
+      <div>
+        <h2 class="h2-section__title" id="h2BestTitle">Mais procurados</h2>
+        <p class="h2-section__sub">Os itens que os laboratórios mais cotam com a gente</p>
+      </div>
+      <div class="h2-tabs" role="tablist" aria-label="Filtrar produtos">
+        <button class="h2-tab" type="button" role="tab" aria-selected="true" data-filter="all">Todos</button>
+        <button class="h2-tab" type="button" role="tab" aria-selected="false" data-filter="pipetas">Micropipetas</button>
+        <button class="h2-tab" type="button" role="tab" aria-selected="false" data-filter="equip">Equipamentos</button>
+      </div>
+    </div>
+
+    <ul class="h2-grid" data-grid>
+
+      <li class="h2-prod" data-cat="pipetas">
+        <a class="h2-prod__img" href="#"><img src="IMAGENS/produtos/micropipeta-labmate-pro-lmp1000.jpg" alt="Micropipeta Labmate Pro LMP1000" loading="lazy" width="600" height="600"></a>
+        <p class="h2-prod__brand">HTL · Labmate Pro</p>
+        <h3 class="h2-prod__name"><a href="#">Micropipeta monocanal LMP1000</a></h3>
+        <p class="h2-prod__spec">100 a 1.000 µL · autoclavável</p>
+        <button class="h2-prod__add" type="button" data-add>Adicionar à cotação</button>
+      </li>
+
+      <li class="h2-prod" data-cat="pipetas">
+        <a class="h2-prod__img" href="#"><img src="IMAGENS/produtos/micropipeta-multicanal-8-canais.jpg" alt="Micropipeta multicanal Labmate Pro 8 canais" loading="lazy" width="600" height="600"></a>
+        <p class="h2-prod__brand">HTL · Labmate Pro</p>
+        <h3 class="h2-prod__name"><a href="#">Micropipeta multicanal 8 canais</a></h3>
+        <p class="h2-prod__spec">0,5 a 300 µL · 4 modelos</p>
+        <button class="h2-prod__add" type="button" data-add>Adicionar à cotação</button>
+      </li>
+
+      <li class="h2-prod" data-cat="equip">
+        <span class="h2-prod__flag">Novo</span>
+        <a class="h2-prod__img" href="#"><img src="IMAGENS/produtos/scanner-moticeasyscan-one.jpg" alt="Scanner de lâminas Motic EasyScan One" loading="lazy" width="750" height="600"></a>
+        <p class="h2-prod__brand">Motic</p>
+        <h3 class="h2-prod__name"><a href="#">Scanner de lâminas EasyScan One</a></h3>
+        <p class="h2-prod__spec">Digitalização de lâminas · patologia digital</p>
+        <button class="h2-prod__add" type="button" data-add>Adicionar à cotação</button>
+      </li>
+
+      <li class="h2-prod" data-cat="equip">
+        <a class="h2-prod__img" href="#"><img src="IMAGENS/produtos/centrifuga-refrigerada-labtech-1248r.webp" alt="Centrífuga refrigerada LabTech 1248R" loading="lazy" width="428" height="428"></a>
+        <p class="h2-prod__brand">LabTech</p>
+        <h3 class="h2-prod__name"><a href="#">Centrífuga refrigerada 1248R</a></h3>
+        <p class="h2-prod__spec">Refrigerada · alta capacidade</p>
+        <button class="h2-prod__add" type="button" data-add>Adicionar à cotação</button>
+      </li>
+
+      <li class="h2-prod" data-cat="pipetas">
+        <a class="h2-prod__img" href="#"><img src="IMAGENS/produtos/micropipeta-labmate-pro-lmp200.jpg" alt="Micropipeta Labmate Pro LMP200" loading="lazy" width="600" height="600"></a>
+        <p class="h2-prod__brand">HTL · Labmate Pro</p>
+        <h3 class="h2-prod__name"><a href="#">Micropipeta monocanal LMP200</a></h3>
+        <p class="h2-prod__spec">20 a 200 µL · autoclavável</p>
+        <button class="h2-prod__add" type="button" data-add>Adicionar à cotação</button>
+      </li>
+
+      <li class="h2-prod" data-cat="pipetas">
+        <a class="h2-prod__img" href="#"><img src="IMAGENS/produtos/micropipeta-labmate-pro-lmp5000.jpg" alt="Micropipeta Labmate Pro LMP5000" loading="lazy" width="600" height="600"></a>
+        <p class="h2-prod__brand">HTL · Labmate Pro</p>
+        <h3 class="h2-prod__name"><a href="#">Micropipeta monocanal LMP5000</a></h3>
+        <p class="h2-prod__spec">0,5 a 5 mL · autoclavável</p>
+        <button class="h2-prod__add" type="button" data-add>Adicionar à cotação</button>
+      </li>
+
+      <li class="h2-prod" data-cat="pipetas">
+        <a class="h2-prod__img" href="#"><img src="IMAGENS/micropipeta-labmate-pro-lmp10000-500px.jpg" alt="Micropipeta Labmate Pro LMP10000" loading="lazy" width="1000" height="1000"></a>
+        <p class="h2-prod__brand">HTL · Labmate Pro</p>
+        <h3 class="h2-prod__name"><a href="#">Micropipeta monocanal LMP10000</a></h3>
+        <p class="h2-prod__spec">1 a 10 mL · autoclavável</p>
+        <button class="h2-prod__add" type="button" data-add>Adicionar à cotação</button>
+      </li>
+
+      <li class="h2-prod" data-cat="equip">
+        <a class="h2-prod__img" href="#"><img src="IMAGENS/produtos/pcr-tempo-real-insta-q96-ag.webp" alt="Termociclador em tempo real Insta Q96" loading="lazy" width="750" height="600"></a>
+        <p class="h2-prod__brand">PCR em tempo real</p>
+        <h3 class="h2-prod__name"><a href="#">Termociclador em tempo real Insta Q96</a></h3>
+        <p class="h2-prod__spec">96 poços · qPCR</p>
+        <button class="h2-prod__add" type="button" data-add>Adicionar à cotação</button>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<!-- =========================================================
+     5. DESTAQUES DAS MARCAS (Twist em destaque + 3 cartões)
+     ========================================================= -->
+<section class="h2-section h2-promo" aria-labelledby="h2PromoTitle">
+  <div class="h2-container">
+
+    <div class="h2-section__head">
+      <div>
+        <h2 class="h2-section__title" id="h2PromoTitle">Destaques das marcas</h2>
+        <p class="h2-section__sub">Lançamentos e linhas das marcas do nosso portfólio</p>
+      </div>
+      <a class="h2-link" href="#marcas">Ver todas as marcas <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="h2-promo__grid">
+
+      <!-- Destaque grande: Twist Bioscience -->
+      <div class="h2-promo__wide h2-twist">
+        <div class="h2-twist__text">
+          <span class="h2-twist__badge">Em destaque</span>
+          <p class="h2-twist__brand">TWIST <span>BIOSCIENCE</span></p>
+          <h3 class="h2-twist__title">Painéis de sequenciamento NGS de alta performance</h3>
+          <p class="h2-twist__lead">Painéis fixos e personalizados e kits de preparo de biblioteca para plataformas de nova geração.</p>
+          <div class="h2-twist__cta">
+            <a class="h2-btn h2-twist__btn" href="/catalogsearch/result/?q=twist">Solicitar cotação</a>
+            <a class="h2-twist__link" href="/catalogsearch/result/?q=twist">Ver linha completa <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <ul class="h2-twist__list" aria-label="Linhas Twist">
+          <li>Painéis para exoma (WES)</li>
+          <li>Painéis customizados</li>
+          <li>Bibliotecas para RNA</li>
+          <li>Painéis para long reads</li>
+          <li>Kits para metilação</li>
+          <li>Bibliotecas para cfDNA</li>
+          <li>Adaptadores UDI</li>
+          <li>Fragmentação enzimática</li>
+        </ul>
+        <img class="h2-twist__img" src="IMAGENS/produtos/banner-twist-bioscience.png" alt="Twist Bioscience" width="1266" height="328" loading="lazy">
+      </div>
+
+      <!-- Cartão Motic -->
+      <a class="h2-promo__card h2-promo__card--light" href="/catalogsearch/result/?q=panthera">
+        <img class="h2-promo__img" src="IMAGENS/produtos/microscopio-panthera-e2-moticam-bti10.jpg" alt="" width="750" height="600" loading="lazy">
+        <div class="h2-promo__text">
+          <img class="h2-promo__logo" src="IMAGENS/marcas/logos/motic.png" alt="Motic" width="160" height="66">
+          <h3>Microscópios Panthera E2</h3>
+          <p>Ótica de alto desempenho com plataforma modular, pronta para câmera digital.</p>
+          <span class="h2-promo__cta">Solicitar cotação <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <!-- Cartão Revvity (novidade) -->
+      <a class="h2-promo__card h2-promo__card--dark" href="/catalogsearch/result/?q=victor+kira">
+        <img class="h2-promo__img" src="IMAGENS/produtos/leitor-microplacas-victor-kira.png" alt="" width="312" height="366" loading="lazy">
+        <div class="h2-promo__text">
+          <div class="h2-promo__brandrow">
+            <span class="h2-promo__logo-pill"><img src="IMAGENS/marcas/logos/revvity.png" alt="Revvity" width="600" height="197"></span>
+            <span class="h2-promo__badge">Novidade</span>
+          </div>
+          <h3>Leitor de microplacas VICTOR Kira</h3>
+          <p>Absorbância, fluorescência e luminescência em um só equipamento.</p>
+          <span class="h2-promo__cta">Conhecer o equipamento <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <!-- Cartão Labmate Pro (HTL) -->
+      <a class="h2-promo__card h2-promo__card--light" href="/catalogsearch/result/?q=labmate">
+        <img class="h2-promo__img" src="IMAGENS/LMP-MONOCANAL-opcao-A-500px.jpg" alt="" width="1500" height="1500" loading="lazy">
+        <div class="h2-promo__text">
+          <img class="h2-promo__logo" src="IMAGENS/marcas/logos/htl.png" alt="HTL">
+          <h3>Micropipetas Labmate Pro</h3>
+          <p>Linha completa de 0,1 µL a 10 mL, mono e multicanal, totalmente autoclavável.</p>
+          <span class="h2-promo__cta">Ver a linha <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     6. COMPRE POR MARCA (grade de logos)
+     ========================================================= -->
+<section class="h2-section h2-brands" id="marcas" aria-labelledby="h2BrandsTitle">
+  <div class="h2-container">
+
+    <div class="h2-section__head">
+      <div>
+        <h2 class="h2-section__title" id="h2BrandsTitle">Compre por marca</h2>
+        <p class="h2-section__sub">30 fabricantes reconhecidos no mundo todo</p>
+      </div>
+      <label class="h2-brands__filter">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="search" placeholder="Filtrar marcas" aria-label="Filtrar marcas" data-brand-filter>
+      </label>
+    </div>
+
+    <ul class="h2-brands__grid" data-brand-grid>
+      <!-- 12 primeiras (sempre visíveis) -->
+      <li><a class="h2-brand" href="/revvity"><img src="IMAGENS/marcas/logos/revvity.png" alt="Revvity" loading="lazy"></a></li>
+      <li><a class="h2-brand" href="/sartorius"><img src="IMAGENS/marcas/logos/sartorius.png" alt="Sartorius" loading="lazy"></a></li>
+      <li><a class="h2-brand" href="/catalogsearch/result/?q=twist"><span class="h2-brand__text">TWIST <small>BIOSCIENCE</small></span></a></li>
+      <li><a class="h2-brand" href="/catalogsearch/result/?q=motic"><img src="IMAGENS/marcas/logos/motic.png" alt="Motic" loading="lazy"></a></li>
+      <li><a class="h2-brand" href="/corning"><img src="IMAGENS/marcas/logos/corning.png" alt="Corning" loading="lazy"></a></li>
+      <li><a class="h2-brand" href="/catalogsearch/result/?q=greiner"><img src="IMAGENS/marcas/logos/greiner-bio-one.png" alt="Greiner Bio-One" loading="lazy"></a></li>
+      <li><a class="h2-brand" href="/htl"><img src="IMAGENS/marcas/logos/htl.png" alt="HTL" loading="lazy"></a></li>
+      <li><a class="h2-brand" href="/catalogsearch/result/?q=labtech"><img src="IMAGENS/marcas/logos/labtech.png" alt="LabTech" loading="lazy"></a></li>
+      <li><a class="h2-brand" href="/catalogsearch/result/?q=r%26d+systems"><img src="IMAGENS/marcas/logos/rd-systems.png" alt="R&amp;D Systems" loading="lazy"></a></li>
+      <li><a class="h2-brand" href="/catalogsearch/result/?q=nzytech"><img src="IMAGENS/marcas/logos/nzytech.png" alt="NZYtech" loading="lazy"></a></li>
+      <li><a class="h2-brand" href="/catalogsearch/result/?q=himedia"><img src="IMAGENS/marcas/logos/himedia.png" alt="HiMedia" loading="lazy"></a></li>
+      <li><a class="h2-brand" href="/polysciences"><img src="IMAGENS/marcas/logos/polysciences.png" alt="Polysciences" loading="lazy"></a></li>
+
+      <!-- Demais marcas (abrem no "Ver todas") -->
+      <li class="is-more"><a class="h2-brand" href="/catalogsearch/result/?q=tocris"><img src="IMAGENS/marcas/logos/tocris.png" alt="Tocris" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/catalogsearch/result/?q=novus"><img src="IMAGENS/marcas/logos/novus-biologicals.png" alt="Novus Biologicals" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/catalogsearch/result/?q=proteinsimple"><img src="IMAGENS/marcas/logos/proteinsimple.png" alt="ProteinSimple" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/catalogsearch/result/?q=advanced+cell+diagnostics"><img src="IMAGENS/marcas/logos/advanced-cell-diagnostics.png" alt="Advanced Cell Diagnostics" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/biosearch"><img src="IMAGENS/marcas/logos/biosearch.png" alt="Biosearch" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/namocell"><img src="IMAGENS/marcas/logos/namocell.png" alt="Namocell" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/catalogsearch/result/?q=capricorn"><img src="IMAGENS/marcas/logos/capricorn-scientific.png" alt="Capricorn Scientific" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/catalogsearch/result/?q=bangs"><img src="IMAGENS/marcas/logos/bangs-laboratories.png" alt="Bangs Laboratories" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/synbio"><img src="IMAGENS/marcas/logos/synbio.png" alt="Synbio" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/catalogsearch/result/?q=ott"><img src="IMAGENS/marcas/logos/ott-scientific.png" alt="Ott Scientific" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/novatecnica"><img src="IMAGENS/marcas/logos/novatecnica.png" alt="Novatecnica" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/catalogsearch/result/?q=loccus"><img src="IMAGENS/marcas/logos/loccus.png" alt="Loccus" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/catalogsearch/result/?q=synth"><img src="IMAGENS/marcas/logos/lab-synth.png" alt="Lab Synth" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/catalogsearch/result/?q=pachane"><img src="IMAGENS/marcas/logos/pachane.png" alt="Pachane" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/catalogsearch/result/?q=bio+nutrientes"><img src="IMAGENS/marcas/logos/bio-nutrientes.png" alt="Bio Nutrientes" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/liobras"><img src="IMAGENS/marcas/logos/liobras.png" alt="Liobras" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/snp"><img src="IMAGENS/marcas/logos/snp.png" alt="SNP" loading="lazy"></a></li>
+      <li class="is-more"><a class="h2-brand" href="/catalogsearch/result/?q=exodo"><img src="IMAGENS/marcas/logos/exodo-cientifica.png" alt="Êxodo Científica" loading="lazy"></a></li>
+    </ul>
+
+    <p class="h2-brands__empty" data-brand-empty hidden>Não encontrou? <a href="/quotation/quote/">Peça uma cotação</a> que a gente busca para você.</p>
+
+    <div class="h2-brands__more">
+      <button class="h2-btn h2-btn--outline" type="button" aria-expanded="false" data-brand-toggle>Ver todas as 30 marcas</button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     7. POR QUE A INDUSLAB (história curta + benefícios)
+     ========================================================= -->
+<section class="h2-section h2-why" aria-labelledby="h2WhyTitle">
+  <div class="h2-container h2-why__in">
+
+    <div class="h2-why__story">
+      <p class="h2-why__eyebrow">Nossa história</p>
+      <h2 class="h2-why__title" id="h2WhyTitle">34 anos levando as melhores marcas aos laboratórios do Brasil</h2>
+      <p class="h2-why__lead">Começamos em 1992 como uma pequena loja em Apucarana. Hoje distribuímos marcas internacionais para universidades, hospitais e centros de pesquisa de todo o país.</p>
+
+      <ol class="h2-mini" data-mini>
+        <li tabindex="0"><b>1992</b><span>Fundação em Apucarana (PR)</span></li>
+        <li tabindex="0"><b>2003</b><span>Sede em Londrina (PR)</span></li>
+        <li tabindex="0"><b>2006</b><span>Induslab Nordeste, em Lauro de Freitas (BA)</span></li>
+        <li tabindex="0"><b>2011</b><span>Campinas (SP) e Recife (PE)</span></li>
+        <li tabindex="0" class="is-now"><b>Hoje</b><span>30 marcas, todo o Brasil</span></li>
+      </ol>
+
+      <a class="h2-link" href="/quem-somos">Conheça nossa história completa <span aria-hidden="true">→</span></a>
+    </div>
+
+    <ul class="h2-why__cards">
+      <li class="h2-benefit">
+        <span class="h2-benefit__ico"><!-- selo / certificado -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9.5 9l1.7 1.7L14.6 7.4"/><path d="M8.6 14l-1.6 7 5-2.6 5 2.6-1.6-7"/></svg>
+        </span>
+        <p class="h2-benefit__label">Representação</p>
+        <h3>Marcas internacionais no portfólio</h3>
+        <p>Distribuidora autorizada de fabricantes internacionais como Twist Bioscience, Revvity, Motic e Sartorius, com nota fiscal e garantia do fabricante.</p>
+      </li>
+      <li class="h2-benefit">
+        <span class="h2-benefit__ico"><!-- frasco de laboratório -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.6 18.4A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.6L14 9V3"/><path d="M7.2 15h9.6"/></svg>
+        </span>
+        <p class="h2-benefit__label">Suporte</p>
+        <h3>Assessoria técnica na especificação</h3>
+        <p>Apoio na escolha de equipamentos, reagentes e consumíveis conforme a aplicação, o protocolo e a infraestrutura do laboratório.</p>
+      </li>
+      <li class="h2-benefit">
+        <span class="h2-benefit__ico"><!-- prédio institucional -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5L12 4l9 5.5"/><path d="M4 9.5h16"/><path d="M6 9.5v8M10 9.5v8M14 9.5v8M18 9.5v8"/><path d="M3 20.5h18M4 17.5h16"/></svg>
+        </span>
+        <p class="h2-benefit__label">Setor público</p>
+        <h3>Experiência com instituições de ensino e saúde</h3>
+        <p>Fornecimento para universidades, hospitais universitários e centros de pesquisa, com atendimento a pregões, empenho e documentação para licitação.</p>
+      </li>
+      <li class="h2-benefit">
+        <span class="h2-benefit__ico"><!-- mapa com pin -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5L3 7.5v13l5.5-2 7 2 5.5-2v-5"/><path d="M8.5 5.5v13M15.5 14v6.5"/><path d="M18 3a3 3 0 00-3 3c0 2.2 3 5 3 5s3-2.8 3-5a3 3 0 00-3-3z"/><circle cx="18" cy="6" r=".9"/></svg>
+        </span>
+        <p class="h2-benefit__label">Estrutura</p>
+        <h3>Matriz em Londrina e filial em Campinas</h3>
+        <p>Cotação formal com CNPJ e envio por transportadora para todo o território nacional.</p>
+      </li>
+    </ul>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     8. NEWSLETTER (faixa azul)
+     ========================================================= -->
+<section class="h2-news" aria-labelledby="h2NewsTitle">
+  <div class="h2-container h2-news__in">
+
+    <div class="h2-news__text">
+      <span class="h2-news__ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </span>
+      <div>
+        <h2 class="h2-news__title" id="h2NewsTitle">Receba lançamentos e condições especiais</h2>
+        <p class="h2-news__lead">Novidades das marcas que você usa, direto no seu e-mail. Sem excesso.</p>
+      </div>
+    </div>
+
+    <div class="h2-news__right">
+      <form class="h2-news__form" action="/newsletter/subscriber/new/" method="post" novalidate data-newsletter>
+        <label class="h2-sr" for="h2NewsEmail">E-mail</label>
+        <input class="h2-news__input" id="h2NewsEmail" type="email" name="email" autocomplete="email" placeholder="Seu melhor e-mail" required>
+        <button class="h2-btn h2-btn--primary h2-news__btn" type="submit">Cadastrar</button>
+      </form>
+      <p class="h2-news__msg" role="status" aria-live="polite"></p>
+      <p class="h2-news__alt">
+        Prefere WhatsApp?
+        <a href="https://wa.me/5543999999999" target="_blank" rel="noopener">
+          <img src="IMAGENS/ICONE-WHATSAPP.svg" alt="" width="16" height="16"> Fale com a gente
+        </a>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- =========================================================
+     9. FOOTER
+     ========================================================= -->
+<footer class="h2-footer">
+  <div class="h2-container h2-footer__grid">
+
+    <div class="h2-footer__brand">
+      <a href="/"><img src="IMAGENS/LOGO-INDUSLAB.png" alt="Induslab" width="150" height="44"></a>
+      <p>Equipamentos, plásticos e reagentes das principais marcas do mundo para laboratórios de todo o Brasil, desde 1992.</p>
+
+      <ul class="h2-footer__contact">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>
+          <a href="tel:08004440009"><b>0800 444 0009</b></a>
+        </li>
+        <li>
+          <img src="IMAGENS/ICONE-WHATSAPP.svg" alt="" width="18" height="18">
+          <a href="https://wa.me/5543999999999" target="_blank" rel="noopener">WhatsApp comercial</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <a href="mailto:loja@induslab.com.br">loja@induslab.com.br</a>
+        </li>
+      </ul>
+
+      <div class="h2-footer__social">
+        <a href="https://www.instagram.com/induslab/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a href="https://br.linkedin.com/company/induslab" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <details class="h2-footer__col" open>
+      <summary>Institucional</summary>
+      <ul>
+        <li><a href="/quem-somos">Sobre a Induslab</a></li>
+        <li><a href="/nossas-unidades">Nossas unidades</a></li>
+        <li><a href="#marcas">Nossas marcas</a></li>
+        <li><a href="/trabalhe-conosco">Trabalhe conosco</a></li>
+        <li><a href="/seja-representante">Seja representante</a></li>
+      </ul>
+    </details>
+
+    <details class="h2-footer__col" open>
+      <summary>Ajuda</summary>
+      <ul>
+        <li><a href="/como-comprar">Como comprar</a></li>
+        <li><a href="/como-cotar">Como funciona a cotação</a></li>
+        <li><a href="/duvidas-frequentes">Dúvidas frequentes</a></li>
+        <li><a href="/licitacoes">Licitações e órgãos públicos</a></li>
+      </ul>
+    </details>
+
+    <details class="h2-footer__col" open>
+      <summary>Minha conta</summary>
+      <ul>
+        <li><a href="/customer/account/login/">Entrar ou cadastrar</a></li>
+        <li><a href="/quotation/quote/history/">Minhas cotações</a></li>
+        <li><a href="/customer/account/edit/">Dados pessoais</a></li>
+        <li><a href="/customer/address/">Endereços</a></li>
+      </ul>
+    </details>
+
+    <details class="h2-footer__col" open>
+      <summary>Políticas</summary>
+      <ul>
+        <li><a href="/privacidade">Privacidade e LGPD</a></li>
+        <li><a href="/envios-e-prazos">Envios e prazos</a></li>
+        <li><a href="/trocas-e-devolucoes">Trocas e devoluções</a></li>
+        <li><a href="/termos-de-uso">Termos de uso</a></li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- Selos -->
+  <div class="h2-container h2-footer__trust">
+    <div><p>Pagamento</p><span class="h2-pill">Boleto</span><span class="h2-pill">Pix</span><span class="h2-pill">Empenho</span></div>
+    <div><p>Envio</p><span class="h2-pill">Transportadora</span><span class="h2-pill">Todo o Brasil</span></div>
+    <div><p>Segurança</p><span class="h2-pill">Certificado SSL</span><span class="h2-pill">Loja segura Bis2Bis</span></div>
+  </div>
+
+  <!-- Barra final -->
+  <div class="h2-footer__bar">
+    <div class="h2-container h2-footer__bar-in">
+      <p>© Induslab Comércio de Produtos para Laboratórios Ltda · CNPJ 05.897.011/0001-30 · Londrina/PR</p>
+      <button class="h2-totop" type="button" data-totop>
+        Voltar ao topo
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script src="js.js"></script>
+</body>
+</html>
